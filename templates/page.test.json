@@ -1,0 +1,127 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+
+    /*
+      Gift Banner — the hero section at the top of the page.
+      Shows a full-width top image on desktop, then left text + right image side by side.
+      On mobile it collapses to heading/desc above a bg image with the button at the bottom.
+      Both top_image and side_image point to the same Frame.png for now.
+    */
+    "banner": {
+      "type": "test-banner",
+      "custom_css": [],
+      "settings": {
+        "mobile_description": "Discover Joy: Your Ultimate Holiday Gift Destination.",
+        "top_image": "shopify://shop_images/Frame.png",
+        "side_image": "shopify://shop_images/Frame.png",
+        "heading": "The Gift Guide",
+        "description": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.",
+        "button_text": "Shop Now",
+        "button_link": "",     /* no link set yet — button renders as <span> */
+        "section_bg": "#ffffff",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "button_bg": "#000000",
+        "button_text_color": "#ffffff",
+        "heading_size": 60,
+        "description_size": 16
+      }
+    },
+
+    /*
+      Small text strip between the banner and the product grid.
+      Uses custom liquid so the merchant can drop in any inline HTML.
+      Centered, Jost font, no top/bottom padding so it sits tight.
+    */
+    "custom_liquid_cjcbxH": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "<span style=\"text-align:center; font-size:16px; font-family:Jost;font-weight:400;\">SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL</span>",
+        "color_scheme": "scheme-2",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+
+    /*
+      Main product grid — the active one used on this page.
+      Shows 6 real products in a 3x2 desktop / 2x3 mobile layout.
+      Heading uses Lustria font at 36px to match the Figma design.
+      custom_css adds 40px top margin so it doesn't hug the strip above.
+    */
+    "test_grid_QX49GG": {
+      "type": "test-grid",
+      "custom_css": [
+        ".test-grid{margin-top: 40px;}"
+      ],
+      "name": "Test Grid",
+      "settings": {
+        "heading": "Tisso vison in the wild",
+        "subheading": "",
+        "heading_align": "left",
+        "heading_size": 36,
+        "heading_color": "#000000",
+        "heading_font": "Lustria",
+        "heading_bold": true,
+        "subheading_size": 16,
+        "subheading_color": "#555555",
+        /* the 6 products shown in the grid — picked from the store catalog */
+        "product_1": "black-leather-bag",
+        "product_2": "blue-silk-tuxedo",
+        "product_3": "chequered-red-shirt",
+        "product_4": "classic-leather-jacket",
+        "product_5": "classic-varsity-top",
+        "product_6": "dark-denim-top"
+      }
+    },
+
+    /*
+      Disabled duplicate of the grid above — kept here as a backup/template.
+      All product slots are empty. Safe to delete once the active grid is confirmed.
+    */
+    "grid": {
+      "type": "test-grid",
+      "disabled": true,   /* turned off — not visible on the page */
+      "settings": {
+        "heading": "Tisso vison in the wild",
+        "subheading": "",
+        "heading_align": "left",
+        "heading_size": 28,
+        "heading_color": "#000000",
+        "heading_font": "inherit",
+        "heading_bold": true,
+        "subheading_size": 16,
+        "subheading_color": "#555555",
+        "product_1": "",
+        "product_2": "",
+        "product_3": "",
+        "product_4": "",
+        "product_5": "",
+        "product_6": ""
+      }
+    }
+
+  },
+
+  /*
+    The order array controls which sections render top to bottom on the page.
+    "grid" is listed here but is disabled above so it won't show.
+  */
+  "order": [
+    "banner",
+    "custom_liquid_cjcbxH",
+    "test_grid_QX49GG",
+    "grid"
+  ]
+}

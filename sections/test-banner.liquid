@@ -1,0 +1,288 @@
+{% comment %}
+  Gift Banner Section
+  Shows differently on desktop vs mobile:
+  - Desktop: full-width top image, then left text + right image side by side
+  - Mobile: heading + description on top, then bg image with button pinned at bottom
+{% endcomment %}
+
+<section
+  class="gift-banner"
+  style="background-color: {{ section.settings.section_bg }};"
+>
+
+  {% comment %} ========== DESKTOP LAYOUT ========== {% endcomment %}
+  <div class="gift-banner__desktop">
+
+    {% comment %} wide image that spans the full top of the section {% endcomment %}
+    <div class="gift-banner__top-image">
+      {% if section.settings.top_image %}
+        {{
+          section.settings.top_image
+          | image_url: width: 2000
+          | image_tag: loading: 'lazy', alt: 'Top Banner Image', class: 'top-banner-image'
+        }}
+      {% endif %}
+    </div>
+
+    {% comment %} two-column row: text on left, image on right {% endcomment %}
+    <div class="gift-banner__content-wrapper">
+
+      {% comment %} left column: heading, description, button {% endcomment %}
+      <div class="gift-banner__left">
+        <h1
+          class="gift-banner__heading"
+          style="font-size: {{ section.settings.heading_size }}px; color: {{ section.settings.heading_color }};"
+        >
+          {{ section.settings.heading }}
+        </h1>
+
+        <p
+          class="gift-banner__description"
+          style="font-size: {{ section.settings.description_size }}px; color: {{ section.settings.description_color }};"
+        >
+          {{ section.settings.description }}
+        </p>
+
+        {% comment %}
+          show a real link if button_link is set,
+          otherwise render a <span> so no broken href goes out
+        {% endcomment %}
+        {% if section.settings.button_link != blank %}
+          
+            href="{{ section.settings.button_link }}"
+            class="gift-banner__btn"
+            style="background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }};"
+          >
+            {{ section.settings.button_text }}
+            <span class="gift-banner__arrow">→</span>
+          </a>
+        {% else %}
+          <span
+            class="gift-banner__btn"
+            style="background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }};"
+          >
+            {{ section.settings.button_text }}
+            <span class="gift-banner__arrow">→</span>
+          </span>
+        {% endif %}
+      </div>
+
+      {% comment %} right column: decorative side image {% endcomment %}
+      <div class="gift-banner__right">
+        {% if section.settings.side_image %}
+          {{
+            section.settings.side_image
+            | image_url: width: 1200
+            | image_tag: loading: 'lazy', alt: 'Side Banner Image', class: 'side-banner-image'
+          }}
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+  {% comment %} ========== MOBILE LAYOUT ========== {% endcomment %}
+  <div class="gift-banner__mobile">
+
+    {% comment %}
+      text block sits above the image on mobile.
+      mobile_description lets you show a shorter version of the text —
+      falls back to the main description if left blank in customizer
+    {% endcomment %}
+    <div class="gift-banner__mobile-text">
+      <h1
+        class="gift-banner__heading"
+        style="color: {{ section.settings.heading_color }};"
+      >
+        {{ section.settings.heading }}
+      </h1>
+
+      <p
+        class="gift-banner__description"
+        style="font-size: {{ section.settings.description_size }}px; color: {{ section.settings.description_color }};"
+      >
+        {% if section.settings.mobile_description != blank %}
+          {{ section.settings.mobile_description }}
+        {% else %}
+          {{ section.settings.description }}
+        {% endif %}
+      </p>
+    </div>
+
+    {% comment %}
+      hero image block with the button pinned at the bottom.
+      tries mobile_bg_image first, falls back to the desktop side_image
+    {% endcomment %}
+    <div
+      class="gift-banner__mobile-hero"
+      {% if section.settings.mobile_bg_image %}
+        style="background-image: url('{{ section.settings.mobile_bg_image | image_url: width: 1200 }}');"
+      {% elsif section.settings.side_image %}
+        style="background-image: url('{{ section.settings.side_image | image_url: width: 1200 }}');"
+      {% endif %}
+    >
+
+      {% comment %} footer strip at the bottom of the image that holds the button {% endcomment %}
+      <div class="gift-banner__mobile-hero-footer">
+
+        {% comment %}
+          same link/span logic as desktop —
+          only render <a> when there is an actual URL to link to
+        {% endcomment %}
+        {% if section.settings.button_link != blank %}
+          
+            href="{{ section.settings.button_link }}"
+            class="gift-banner__btn"
+            style="background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }};"
+          >
+            {{ section.settings.button_text }}
+            <span class="gift-banner__arrow">→</span>
+          </a>
+        {% else %}
+          <span
+            class="gift-banner__btn"
+            style="background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }};"
+          >
+            {{ section.settings.button_text }}
+            <span class="gift-banner__arrow">→</span>
+          </span>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Mobile — Content"
+    },
+    {
+      "type": "textarea",
+      "id": "mobile_description",
+      "label": "Mobile Description (shorter version)",
+      "default": "Discover Joy: Your Ultimate Holiday Gift Destination."
+    },
+    {
+      "type": "header",
+      "content": "Desktop — Top Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_image",
+      "label": "Top Full Width Image (Desktop only)"
+    },
+    {
+      "type": "header",
+      "content": "Desktop — Right Side Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "side_image",
+      "label": "Side Image (Desktop) — also used as mobile bg fallback"
+    },
+    {
+      "type": "header",
+      "content": "Mobile — Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_bg_image",
+      "label": "Mobile Background Image (optional — falls back to side image)"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover Joy: Your Ultimate Holiday Gift Destination."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 60,
+      "label": "Heading Size (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16,
+      "label": "Description Size"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Banner"
+    }
+  ]
+}
+{% endschema %}
